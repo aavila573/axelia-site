@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:'Inter';src:url('file:///C:/Users/alexa/axelia-site/assets/fonts/inter-800-latin.woff2') format('woff2');font-weight:800;font-display:block;}
+@font-face{font-family:'Inter';src:url('file:///C:/Users/alexa/axelia-site/assets/fonts/inter-600-latin.woff2') format('woff2');font-weight:600;font-display:block;}
+@font-face{font-family:'Inter';src:url('file:///C:/Users/alexa/axelia-site/assets/fonts/inter-400-latin.woff2') format('woff2');font-weight:400;font-display:block;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:'Inter',sans-serif;}
+.stage{position:relative;width:1080px;height:1920px;background:#0B1226;overflow:hidden;}
+
+.bg{position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(circle at 78% 18%, rgba(34,211,238,.32), transparent 44%),
+    radial-gradient(circle at 15% 84%, rgba(37,99,235,.44), transparent 52%),
+    linear-gradient(165deg,#0B1226 0%,#0D1A3C 42%,#12295C 72%,#0B1226 100%);}
+.grid{position:absolute;inset:0;z-index:1;opacity:.26;
+  background-image:linear-gradient(rgba(37,99,235,.38) 1px,transparent 1px),linear-gradient(90deg,rgba(37,99,235,.38) 1px,transparent 1px);
+  background-size:80px 80px;
+  -webkit-mask-image:radial-gradient(circle at 50% 55%,#000 16%,transparent 72%);
+          mask-image:radial-gradient(circle at 50% 55%,#000 16%,transparent 72%);}
+
+/* arte: burbujas de chat apagadas, abajo (top 1140) */
+.arte{position:absolute;left:0;right:0;top:1150px;z-index:2;display:flex;justify-content:center;}
+.arte svg{filter:drop-shadow(0 0 55px rgba(37,99,235,.50));}
+
+.velo{position:absolute;inset:0;z-index:3;
+  background:linear-gradient(180deg,rgba(11,18,38,.96) 0%,rgba(11,18,38,.86) 18%,rgba(11,18,38,.40) 40%,rgba(11,18,38,.10) 56%,rgba(11,18,38,.55) 82%,rgba(11,18,38,.92) 100%);}
+
+/* panel de texto: termina MUY por encima del arte (top:360, alto ~620 => fin 980 vs arte 1150) */
+.panel{position:absolute;left:70px;right:70px;top:352px;z-index:7;
+  background:rgba(9,16,34,.74);border:2px solid rgba(37,99,235,.55);border-radius:36px;
+  padding:58px 54px;backdrop-filter:blur(3px);}
+.eyebrow{font-weight:600;font-size:24px;letter-spacing:3.2px;text-transform:uppercase;color:#22D3EE;margin-bottom:24px;}
+h1{font-weight:800;font-size:88px;line-height:1.05;color:#FFFFFF;letter-spacing:-1.4px;}
+h1 em{font-style:normal;color:#00D2A0;}
+.sub{font-weight:400;font-size:33px;line-height:1.36;color:#C9CFE0;margin-top:26px;}
+.sub b{font-weight:600;color:#FFFFFF;}
+
+.cta{position:absolute;left:50%;transform:translateX(-50%);bottom:380px;z-index:8;
+  background:#00D2A0;color:#06251C;font-weight:800;font-size:34px;white-space:nowrap;
+  padding:28px 50px;border-radius:62px;box-shadow:0 18px 55px rgba(0,210,160,.32);}
+
+.firma{position:absolute;left:0;right:0;bottom:306px;z-index:8;text-align:center;
+  font-weight:600;font-size:28px;letter-spacing:1.6px;color:#8C93A8;}
+.firma b{color:#E0E0E8;font-weight:800;}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="bg"></div>
+  <div class="grid"></div>
+
+  <div class="arte">
+    <svg width="760" height="500" viewBox="0 0 760 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- burbuja 1: pregunta del interesado -->
+      <g transform="translate(20,20)">
+        <path d="M0 26 Q0 0 26 0 H452 Q478 0 478 26 V128 Q478 154 452 154 H68 L30 196 V154 H26 Q0 154 0 128 Z"
+              stroke="#22D3EE" stroke-width="2.6" stroke-linejoin="round"/>
+        <rect x="44" y="52" width="300" height="15" rx="7.5" fill="#22D3EE" opacity=".75"/>
+        <rect x="44" y="96" width="190" height="15" rx="7.5" fill="#22D3EE" opacity=".45"/>
+      </g>
+      <!-- burbuja 2: sin respuesta, apagada -->
+      <g transform="translate(240,232)">
+        <path d="M0 26 Q0 0 26 0 H470 Q496 0 496 26 V120 Q496 146 470 146 H62 Q26 146 26 120 Z"
+              stroke="#2563EB" stroke-width="2.6" stroke-linejoin="round" opacity=".55"/>
+        <rect x="48" y="48" width="250" height="14" rx="7" fill="#2563EB" opacity=".40"/>
+        <rect x="48" y="88" width="330" height="14" rx="7" fill="#2563EB" opacity=".28"/>
+      </g>
+      <!-- reloj: la respuesta que llega tarde -->
+      <g transform="translate(586,54)">
+        <circle cx="66" cy="66" r="64" stroke="#00D2A0" stroke-width="2.6"/>
+        <path d="M66 26 V70 L98 88" stroke="#00D2A0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <circle cx="150" cy="452" r="7" fill="#22D3EE"/>
+      <circle cx="700" cy="404" r="6" fill="#2563EB"/>
+    </svg>
+  </div>
+
+  <div class="velo"></div>
+
+  <div class="panel">
+    <div class="eyebrow">Inmobiliarias</div>
+    <h1>Escribió un domingo.<br>Le contestaron el <em>martes.</em></h1>
+    <p class="sub">Para el martes ya había visto el apartamento con otra inmobiliaria. <b>El interesado no se perdió por el precio:</b> se perdió por las 48 horas sin respuesta.</p>
+  </div>
+
+  <div class="cta">Agenda tu diagnóstico gratuito</div>
+  <div class="firma"><b>AxelIA</b> · @axel_ia25</div>
+</div>
+</body>
+</html>

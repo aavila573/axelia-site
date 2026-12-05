@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:'Inter';src:url('file:///C:/Users/alexa/axelia-site/assets/fonts/inter-800-latin.woff2') format('woff2');font-weight:800;font-display:block;}
+@font-face{font-family:'Inter';src:url('file:///C:/Users/alexa/axelia-site/assets/fonts/inter-600-latin.woff2') format('woff2');font-weight:600;font-display:block;}
+@font-face{font-family:'Inter';src:url('file:///C:/Users/alexa/axelia-site/assets/fonts/inter-400-latin.woff2') format('woff2');font-weight:400;font-display:block;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:1080px;height:1350px;overflow:hidden;font-family:'Inter',sans-serif;}
+.stage{position:relative;width:1080px;height:1350px;background:#0B1226;overflow:hidden;}
+
+/* fondo: degradado navy->electrico->cian + luces */
+.bg{position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(circle at 82% 12%, rgba(34,211,238,.34), transparent 46%),
+    radial-gradient(circle at 12% 88%, rgba(37,99,235,.42), transparent 52%),
+    linear-gradient(160deg,#0B1226 0%,#0E1A3A 45%,#132A5E 78%,#0B1226 100%);}
+.grid{position:absolute;inset:0;z-index:1;opacity:.30;
+  background-image:linear-gradient(rgba(37,99,235,.40) 1px,transparent 1px),linear-gradient(90deg,rgba(37,99,235,.40) 1px,transparent 1px);
+  background-size:72px 72px;
+  -webkit-mask-image:radial-gradient(circle at 50% 62%,#000 18%,transparent 74%);
+          mask-image:radial-gradient(circle at 50% 62%,#000 18%,transparent 74%);}
+
+/* arte central: casa + calendario/reloj */
+.arte{position:absolute;left:0;right:0;top:560px;z-index:2;display:flex;justify-content:center;align-items:center;opacity:.95;}
+.arte svg{filter:drop-shadow(0 0 60px rgba(37,99,235,.55));}
+
+/* velo para el texto */
+.velo{position:absolute;inset:0;z-index:3;
+  background:linear-gradient(180deg,rgba(11,18,38,.95) 0%,rgba(11,18,38,.80) 24%,rgba(11,18,38,.28) 46%,rgba(11,18,38,.10) 62%,rgba(11,18,38,.72) 86%,rgba(11,18,38,.94) 100%);}
+
+/* zona de texto: tercio superior */
+.zona{position:absolute;left:78px;right:78px;top:104px;z-index:5;text-align:left;}
+.eyebrow{font-weight:600;font-size:25px;letter-spacing:3.4px;text-transform:uppercase;color:#22D3EE;margin-bottom:26px;}
+.eyebrow span{display:inline-block;width:52px;height:3px;background:#2563EB;vertical-align:middle;margin-right:18px;border-radius:2px;}
+h1{font-weight:800;font-size:96px;line-height:1.03;color:#FFFFFF;letter-spacing:-1.5px;}
+h1 em{font-style:normal;color:#00D2A0;}
+.sub{font-weight:400;font-size:37px;line-height:1.34;color:#C9CFE0;margin-top:30px;max-width:840px;}
+.sub b{font-weight:600;color:#FFFFFF;}
+
+/* CTA pildora verde, fija abajo */
+.cta{position:absolute;left:78px;bottom:158px;z-index:6;display:inline-flex;align-items:center;gap:18px;
+  background:#00D2A0;color:#06251C;font-weight:800;font-size:33px;letter-spacing:.2px;
+  padding:26px 44px;border-radius:60px;box-shadow:0 18px 50px rgba(0,210,160,.30);}
+.cta svg{flex:none;}
+
+/* firma fija abajo */
+.firma{position:absolute;left:0;right:0;bottom:64px;z-index:6;text-align:center;
+  font-weight:600;font-size:27px;letter-spacing:1.6px;color:#8C93A8;}
+.firma b{color:#E0E0E8;font-weight:800;}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="bg"></div>
+  <div class="grid"></div>
+
+  <div class="arte">
+    <svg width="620" height="470" viewBox="0 0 620 470" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- casa -->
+      <path d="M120 250 L310 108 L500 250" stroke="#2563EB" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M160 246 L160 400 L460 400 L460 246" stroke="#22D3EE" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- puerta -->
+      <path d="M280 400 L280 322 L340 322 L340 400" stroke="#22D3EE" stroke-width="2.6" stroke-linejoin="round"/>
+      <!-- ventanas -->
+      <rect x="196" y="288" width="58" height="52" rx="4" stroke="#22D3EE" stroke-width="2.6"/>
+      <rect x="366" y="288" width="58" height="52" rx="4" stroke="#22D3EE" stroke-width="2.6"/>
+      <!-- chimenea -->
+      <path d="M420 172 L420 128 L456 128 L456 196" stroke="#2563EB" stroke-width="2.6" stroke-linejoin="round"/>
+      <!-- calendario flotante (visita programada) -->
+      <g transform="translate(392,44)">
+        <rect x="0" y="22" width="132" height="122" rx="12" stroke="#2563EB" stroke-width="2.6"/>
+        <path d="M0 66 L132 66" stroke="#2563EB" stroke-width="2.6"/>
+        <path d="M34 10 L34 36 M98 10 L98 36" stroke="#22D3EE" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="44" cy="92" r="6" fill="#22D3EE"/>
+        <circle cx="88" cy="92" r="6" fill="#00D2A0"/>
+        <circle cx="44" cy="120" r="6" fill="#22D3EE"/>
+        <circle cx="88" cy="120" r="6" fill="#22D3EE"/>
+      </g>
+      <!-- luz cian esquina inferior -->
+      <circle cx="520" cy="392" r="8" fill="#22D3EE" opacity=".9"/>
+      <circle cx="96" cy="360" r="6" fill="#2563EB"/>
+    </svg>
+  </div>
+
+  <div class="velo"></div>
+
+  <div class="zona">
+    <div class="eyebrow"><span></span>Inmobiliarias</div>
+    <h1>La visita del sábado<br><em>nunca llegó.</em></h1>
+    <p class="sub">El interesado preguntó por el apartamento, dijo que <b>pasaba el sábado</b> y nadie le confirmó ni la hora ni la dirección. El sábado, el inmueble queda solo y el cliente ya vio otro.</p>
+  </div>
+
+  <div class="cta">
+    <svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M4 6h16v12H4z" stroke="#06251C" stroke-width="2.2" stroke-linejoin="round"/><path d="M4 7l8 6 8-6" stroke="#06251C" stroke-width="2.2" stroke-linejoin="round"/></svg>
+    Agenda tu diagnóstico gratuito
+  </div>
+
+  <div class="firma"><b>AxelIA</b> · @axel_ia25</div>
+</div>
+</body>
+</html>
